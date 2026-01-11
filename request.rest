@@ -1,0 +1,29 @@
+### Add a New Post
+POST http://localhost:3000/posts
+Content-Type: application/json
+
+{
+  "title": "My First Post",
+  "content": "This is the content of my first post",
+  "sender": "User123"
+}
+
+### Get All Posts
+GET http://localhost:3000/posts
+
+### Get Post by ID
+# Replace <id> with an actual ID from the Get All Posts response
+GET http://localhost:3000/posts/<id>
+
+### Get Posts by Sender
+GET http://localhost:3000/posts?sender=User123
+
+### Update a Post
+# Replace <id> with an actual ID
+PUT http://localhost:3000/posts/<id>
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "content": "Updated content"
+}
