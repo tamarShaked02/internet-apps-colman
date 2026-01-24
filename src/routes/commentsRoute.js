@@ -1,6 +1,7 @@
-const express = require("express");
+import express from "express";
+import * as CommentsController from "../controllers/commentsController.js";
+
 const router = express.Router();
-const CommentsController = require("../controllers/comments_controller");
 
 router.get("/", CommentsController.getAllComments);
 router.get("/:id", CommentsController.getCommentById);
@@ -8,4 +9,4 @@ router.post("/", CommentsController.createComment);
 router.put("/:id", CommentsController.updateComment);
 router.delete("/:id", CommentsController.deleteComment);
 
-module.exports = router;
+export default router;
