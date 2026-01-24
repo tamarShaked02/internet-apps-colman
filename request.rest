@@ -27,3 +27,35 @@ Content-Type: application/json
   "title": "Updated Title",
   "content": "Updated content"
 }
+
+### Comments - Create
+POST http://localhost:3000/comments
+Content-Type: application/json
+
+{
+  "postId": "<post_id>",
+  "content": "This is a comment",
+  "sender": "Commenter1"
+}
+
+### Comments - Get All Comments
+GET http://localhost:3000/comments
+
+### Comments - Get Comments for a Post
+GET http://localhost:3000/comments?post=<post_id>
+
+### Comments - Get Comment by ID
+# Replace <id> with an actual comment ID
+GET http://localhost:3000/comments/<id>
+
+### Comments - Update Comment
+PUT http://localhost:3000/comments/<id>
+Content-Type: application/json
+
+{
+  "content": "Updated comment content"
+}
+
+### Comments - Delete Comment
+DELETE http://localhost:3000/comments/<id>
+
