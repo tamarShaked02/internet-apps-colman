@@ -13,7 +13,7 @@ GET http://localhost:3000/posts
 
 ### Get Post by ID
 # Replace <id> with an actual ID from the Get All Posts response
-GET http://localhost:3000/posts/<id>
+GET http://localhost:3000/posts/6974d201e3b1c90b6275d61b
 
 ### Get Posts by Sender
 GET http://localhost:3000/posts?sender=User123
@@ -24,7 +24,7 @@ PUT http://localhost:3000/posts/6974d201e3b1c90b6275d61b
 Content-Type: application/json
 
 {
-  "title": "Updated Title",
+  "title": "Updated",
   "content": "Updated content"
 }
 
@@ -53,9 +53,9 @@ PUT http://localhost:3000/comments/6974d229e3b1c90b6275d61e
 Content-Type: application/json
 
 {
-  "content": "hello"
+  "content": "update"
 }
 
 ### Comments - Delete Comment
-DELETE http://localhost:3000/comments/<id>
+DELETE http://localhost:3000/comments/6974d229e3b1c90b6275d61e
 

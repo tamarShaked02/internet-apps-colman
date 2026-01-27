@@ -1,8 +1,9 @@
-
 import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import bodyParser from "body-parser";
+import swaggerJsdoc from "swagger-jsdoc";
+import swaggerUi from "swagger-ui-express";
 import postsRouter from "./src/routes/postsRoute";
 import commentsRouter from "./src/routes/commentsRoute";
 import authRouter from "./src/routes/authRoute";
@@ -25,9 +26,20 @@ const options = {
         url: "http://localhost:" + process.env.PORT,
       },
     ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
   },
   apis: ["./src/routes/*.ts"],
 };
+
+const specs = swaggerJsdoc(options);
 
 process.on("unhandledRejection", (reason, promise) => {
   console.error("Unhandled Rejection at:", promise, "reason:", reason);
@@ -62,6 +74,8 @@ db.once("open", () => {
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
 
 app.use("/auth", authRouter);
 app.use("/users", usersRouter);
